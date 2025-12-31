@@ -1,0 +1,363 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Portfolio | Animator</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #1a1a1a, #333);
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+            header img {
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 4px solid #ff9800;
+                margin-bottom: 15px;
+            }
+
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            header p {
+                margin-top: 8px;
+                opacity: 0.9;
+            }
+
+        /* SECTIONS */
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 50px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        /* ABOUT */
+        .about {
+            text-align: center;
+            max-width: 800px;
+            margin: auto;
+            font-size: 1.05rem;
+        }
+
+        /* PROJECTS */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .project {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+            .project img {
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+            }
+
+            .project .content {
+                padding: 15px;
+            }
+
+            .project h3 {
+                margin-bottom: 8px;
+            }
+
+        /* CONTACT */
+        .contact {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #ff9800;
+            color: #000;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* SOCIAL */
+        .social {
+            margin-top: 15px;
+        }
+
+            .social a {
+                margin: 0 10px;
+                font-weight: 600;
+            }
+
+        @media(max-width:600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+        .video-wrapper {
+            position: relative;
+            /* padding-top: 56.25%;  16:9 ratio */
+            overflow: hidden;
+        }
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.video-project:hover .play-overlay {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: rgba(0,0,0,0.75);
+}
+        .video-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+
+            .video-wrapper img {
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+                border-radius: 12px 12px 0 0;
+            }
+
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .video-wrapper:hover .play-overlay {
+            background: rgba(0,0,0,0.8);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            background: #000;
+            border-radius: 10px;
+            padding-top: 56.25%;
+        }
+
+            .modal-content iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: none;
+            }
+
+        .close {
+            position: absolute;
+            top: -35px;
+            right: 0;
+            font-size: 30px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <img src="https://via.placeholder.com/300" alt="Profile Photo">
+        <h1>Rahul Animation Studio</h1>
+        <p>2D Animator | Cartoon Creator | YouTube Artist</p>
+
+        <div class="social">
+            <a href="#">YouTube</a>
+            <a href="#">Instagram</a>
+            <a href="#">Email</a>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section>
+        <h2>About Me</h2>
+        <p class="about">
+            I am a passionate 2D animator and cartoon creator with experience in creating
+            engaging animations for YouTube, social media, and storytelling projects.
+            This is a demo portfolio to showcase how your work will look.
+        </p>
+    </section>
+
+    <!-- PROJECTS Hm6AiD1OPXk-->
+    <section>
+        <h2>My Work</h2>
+        <div class="projects">
+
+            <div class="project video-project">
+                <div class="video-wrapper" onclick="openVideo()">
+                    <img src="https://img.youtube.com/vi/Hm6AiD1OPXk/hqdefault.jpg" alt="Video Thumbnail">
+
+                    <div class="play-overlay">▶</div>
+                </div>
+
+                <div class="content">
+                    <h3>Cartoon Short Film</h3>
+                    <p>Animated short film created for YouTube.</p>
+                </div>
+            </div>
+
+
+
+
+            <div class="project">
+                <img src="images/bikeride.png" alt="Project 2">
+                <div class="content">
+                    <h3>Instagram Reel Animation</h3>
+                    <p>Vertical animation optimized for social media reels.</p>
+                </div>
+            </div>
+
+            <div class="project">
+                <img src="https://via.placeholder.com/600x400" alt="Project 3">
+                <div class="content">
+                    <h3>Explainer Animation</h3>
+                    <p>Simple explainer animation with clean visuals.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact">
+        <h2>Work With Me</h2>
+        <p>Interested in animation or collaboration?</p>
+        <a href="#" class="btn">Contact on WhatsApp</a>
+    </section>
+
+    <footer>
+        © 2025 Rahul Animation Studio | Demo Portfolio
+    </footer>
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeVideo()">×</span>
+
+            <iframe id="videoFrame"
+                    src=""
+                    allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+    <script>
+        function openVideo() {
+            const modal = document.getElementById("videoModal");
+            const iframe = document.getElementById("videoFrame");
+
+            iframe.src = "https://www.youtube.com/embed/Hm6AiD1OPXk?autoplay=1";
+            modal.style.display = "flex";
+        }
+
+        function closeVideo() {
+            const modal = document.getElementById("videoModal");
+            const iframe = document.getElementById("videoFrame");
+
+            iframe.src = "";
+            modal.style.display = "none";
+        }
+
+        // Close when clicking outside video
+        window.onclick = function (e) {
+            const modal = document.getElementById("videoModal");
+            if (e.target === modal) {
+                closeVideo();
+            }
+        };
+    </script>
+
+</body>
+</html>

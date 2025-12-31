@@ -1,0 +1,33 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 30px;
+}
+
+#crop-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+    #crop-modal img {
+        max-width: 90%;
+        max-height: 70vh;
+    }
+
+.controls {
+    margin-top: 15px;
+}
+
+    .controls button {
+        padding: 10px 20px;
+        margin: 0 5px;
+    }
+
+#result {
+    margin-top: 20px;
+    max-width: 100%;
+}

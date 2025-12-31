@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f7f7f7;
+    color: #333;
+}
+
+/* HERO */
+.hero {
+    background: #111;
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+    .hero .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 25px;
+        background: #ff9800;
+        color: #000;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+/* FEATURES */
+.features {
+    display: flex;
+    gap: 20px;
+    padding: 40px 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.feature {
+    background: #fff;
+    padding: 20px;
+    width: 250px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* SAMPLE */
+.sample {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #ddd;
+    width: 150px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* PRICING */
+.simple-header {
+    padding: 40px;
+    text-align: center;
+    background: #222;
+    color: #fff;
+}
+
+.pricing {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 20px;
+    flex-wrap: wrap;
+}
+
+.plan {
+    background: #fff;
+    padding: 30px;
+    width: 260px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+    .plan ul {
+        list-style: none;
+        margin: 20px 0;
+    }
+
+    .plan li {
+        margin: 10px 0;
+    }
+
+    .plan button {
+        padding: 10px 20px;
+        border: none;
+        background: #ff9800;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+.popular {
+    border: 2px solid #ff9800;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #eee;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .features, .pricing, .gallery {
+        flex-direction: column;
+        align-items: center;
+    }
+}
